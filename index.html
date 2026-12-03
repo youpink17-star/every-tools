@@ -1,0 +1,106 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>엄빠의 신문물</title>
+<style>
+@font-face{font-family:"GSans";src:url(fonts/GmarketSansMedium.otf) format("opentype");font-weight:100 500;font-display:swap}
+@font-face{font-family:"GSans";src:url(fonts/GmarketSansBold.otf) format("opentype");font-weight:600 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0;letter-spacing:-.04em}
+body{background:#fff;color:#111;font-family:"GSans",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:430px;margin:0 auto;padding:0 20px 56px;text-align:center}
+.top{font-size:11.5px;line-height:1.6;color:#6B7280;font-weight:500;margin:0 -20px;padding:10px 16px 9px;border-bottom:1px solid #E8ECF2}
+[hidden]{display:none!important}
+h1{font-size:28px;line-height:1.45;font-weight:700;margin-top:26px}
+h1 em{font-style:normal;color:#0B57D0}
+.screen{margin-top:20px;height:64px;border:3px solid #0B57D0;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;background:#fff}
+.screen.empty{border:2px dashed #C9D3E0;color:#6B7280;font-size:18px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.pad button{height:72px;background:#F3F6FA;border:1.5px solid #D5DDE8;border-radius:16px;font-size:34px;font-weight:700}
+.pad button.sm{font-size:19px;color:#5B6472}
+.pad button:active{background:#DCE6F5}
+button:focus-visible,a:focus-visible{outline:4px solid #111;outline-offset:2px}
+.item{margin-top:18px}
+.item img{display:block;width:152px;height:152px;margin:0 auto;object-fit:cover;border-radius:18px;background:#eee}
+.item h2{font-size:22px;line-height:1.45;font-weight:700;margin-top:12px}
+.memo{margin-top:14px;background:#F3F6FA;border-radius:18px;padding:16px 18px;text-align:left}
+.memo strong{display:block;font-size:19px;font-weight:700;padding-bottom:10px;border-bottom:1.5px solid #DCE3ED}
+.memo ul{list-style:none;margin-top:2px}
+.memo li{font-size:16px;font-weight:500;line-height:1.55;padding-left:25px;position:relative;margin-top:8px}
+.memo li::before{content:"✓";position:absolute;left:0;color:#0B57D0;font-weight:700;font-size:19px}
+.notice{margin-top:16px;padding:0 2px 0 18px;text-indent:-15px;text-align:left;font-size:12px;line-height:1.7;color:#6B7280;font-weight:500}
+.buy{display:block;margin-top:18px;background:#0B57D0;color:#fff;border-radius:16px;padding:20px 8px 17px;font-size:22px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #083F99}
+.buy small{display:block;font-size:14px;margin-top:6px;opacity:.9}
+.buy.off{background:#9AA6B8;box-shadow:0 4px 0 #7C889B}
+.again{display:block;width:100%;margin-top:16px;background:#fff;border:1.5px solid #D5DDE8;border-radius:16px;padding:15px 8px 13px;font-size:18px;font-weight:700;color:#374151}
+.none{color:#B00020;font-size:17px;font-weight:700;margin-top:12px;line-height:1.6}
+h2.list{font-size:20px;line-height:1.45;font-weight:700;margin:36px -20px 0;padding:28px 20px 16px;border-top:8px solid #F3F6FA}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.card{display:block;width:100%;background:#fff;border:1.5px solid #D5DDE8;border-radius:16px;overflow:hidden;text-align:left;padding:0}
+.card .pic{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#F0F2F5}
+.card span{display:block;padding:11px 12px 13px;font-size:15.5px;font-weight:700;line-height:1.5}
+.card em{display:block;font-style:normal;color:#0B57D0;font-size:20px;margin-bottom:2px}
+/* 세로가 짧은 휴대폰: 구매 버튼과 번호판이 한 화면에 들어오게 */
+@media (max-height:740px){h1{font-size:25px;margin-top:16px}.screen{margin-top:12px;height:56px}.pad{gap:8px;margin-top:10px}.pad button{height:62px;font-size:30px}
+.item{display:flex;align-items:center;gap:14px;text-align:left;margin-top:14px}.item img{width:96px;height:96px;margin:0;flex:none}.item h2{font-size:20px;margin-top:0}
+.memo{margin-top:12px;padding:13px 15px}.memo strong{padding-bottom:8px}.memo li{margin-top:6px;font-size:15px}
+.notice{margin-top:14px;font-size:11.5px;line-height:1.65}.buy{margin-top:14px;padding:16px 8px 13px}}
+</style></head><body><main>
+<p class="top">본 페이지의 일부 링크는 쿠팡 파트너스/네이버 쇼핑 커넥트 활동을 통해 일정액의 수수료를 제공받습니다.</p>
+<section id="input">
+  <h1>영상에서 본<br><em>번호</em>를 눌러 주세요</h1>
+  <div class="screen empty" id="screen" aria-live="polite">번호 칸</div>
+  <div id="msg" aria-live="polite"></div>
+  <div class="pad" id="pad"></div>
+  <h2 class="list">번호를 모르면 사진으로 찾기</h2>
+  <div class="grid" id="grid"></div>
+</section>
+<section id="result" aria-live="polite" hidden></section>
+</main><script>
+const ITEMS = [{"no": 1, "name": "긴 막대 포함 전동가위", "shop": "쿠팡", "url": "https://link.coupang.com/a/i9FVTivM9Q", "facts": ["구매자 10명 중 9명이 별 4개 이상 (후기 174개)", "높은 가지용 긴 막대 포함", "배터리 2개 포함"], "memo": "", "img": "img/1.jpg"}, {"no": 2, "name": "82cm 접이식 긴 집게", "shop": "쿠팡", "url": "https://link.coupang.com/a/i9JhmFZXm8", "facts": ["구매자 10명 중 9명 이상이 별 4개 이상 (후기 4,059개)", "한 달 동안 3,000명 이상 구매", "길이 82cm · 접어서 보관"], "memo": "", "img": "img/2.jpg"}];
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+let num = "";
+function draw() {
+  const it = ITEMS.find(x => String(x.no) === num);
+  $("screen").textContent = num || "번호 칸"; $("screen").className = num ? "screen" : "screen empty";
+  $("msg").replaceChildren();
+  if (num && !it) $("msg").append(el("p", "none", num + "번 상품은 아직 없습니다. 번호를 다시 확인해 주세요."));
+  $("input").hidden = !!it; $("result").hidden = !it;
+  const r = $("result"); r.replaceChildren();
+  if (!it) return;
+  const item = el("div", "item"), img = el(it.img ? "img" : "div");
+  if (it.img) { img.src = it.img; img.alt = ""; }
+  item.append(img, el("h2", "", it.no + "번 : " + it.name));
+  r.append(item);
+  if (it.facts.length) {   // 실제로 확인해서 적은 상품만 "고른 이유"를 보여 줌
+    const memo = el("div", "memo"), ul = el("ul");
+    memo.append(el("strong", "", "이 상품으로 제가 고른 이유"));
+    it.facts.forEach(f => ul.append(el("li", "", f))); memo.append(ul); r.append(memo);
+  }
+  const a = el(it.url ? "a" : "span", it.url ? "buy" : "buy off", "상품 구매할 수 있는 곳");
+  if (it.url) { a.href = it.url; a.target = "_blank"; a.rel = "sponsored nofollow noopener"; }
+  else a.append(el("small", "", "링크 넣는 자리"));
+  const notice = el("p", "notice", "※ 위 링크로 구매하셔도 금액은 동일합니다. 상품 안내 활동을 통해 일정 수수료를 받는 만큼 더 책임감 있게, 꼼꼼히 비교 분석한 후 안내드리고 있습니다. 감사합니다.");
+  const again = el("button", "again", "다른 번호 누르기"); again.type = "button"; again.onclick = () => { num = ""; draw(); };
+  r.append(a, notice, again);
+  window.scrollTo(0, 0);
+}
+function press(k) {
+  if (k === "지움") num = num.slice(0, -1);
+  else if (k === "처음") num = "";
+  else num = (num + k).slice(0, 4);
+  draw();
+}
+["1","2","3","4","5","6","7","8","9","처음","0","지움"].forEach(k => {
+  const b = el("button", k.length > 1 ? "sm" : "", k); b.type = "button"; b.onclick = () => press(k); $("pad").append(b);
+});
+ITEMS.slice().sort((a, b) => b.no - a.no).forEach(it => {
+  const c = el("button", "card"); c.type = "button";
+  const pic = el(it.img ? "img" : "div", "pic"); if (it.img) { pic.src = it.img; pic.alt = ""; pic.loading = "lazy"; }
+  const s = el("span"); s.append(el("em", "", it.no + "번"), document.createTextNode(it.name));
+  c.append(pic, s); c.onclick = () => { num = String(it.no); draw(); }; $("grid").append(c);
+});
+document.addEventListener("keydown", e => { if (!$("input").hidden) { if (/^[0-9]$/.test(e.key)) press(e.key); if (e.key === "Backspace") press("지움"); } });
+const q = new URLSearchParams(location.search).get("n");
+if (q && /^[0-9]{1,4}$/.test(q)) num = q;
+draw();
+</script></body></html>
